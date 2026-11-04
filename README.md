@@ -32,6 +32,16 @@ opencode plugin add github:zhangyuantong/opencode-go-usage
 
 保存后 OpenCode 会自动重载。
 
+### GitHub 直连不通时
+
+如果公司网络访问不了 `github.com:443`，`opencode plugin add github:...` 会失败。可以直接在 GitHub 页面点 **Code → Download ZIP**，解压到：
+
+```
+~/.config/opencode/plugins/opencode-go-usage
+```
+
+OpenCode 会自动发现并加载，不需要改 `opencode.jsonc`。
+
 ## 首次登录
 
 1. 打开命令面板，搜 **“Go 用量：登录 / 重新授权”**；
