@@ -5,6 +5,7 @@
 ![preview](https://raw.githubusercontent.com/zhangyuantong/opencode-go-usage/main/assets/preview.svg)
 
 [![OpenCode 2.2+](https://img.shields.io/badge/OpenCode-2.2%2B-111827?style=flat-square)](https://opencode.ai)
+[![npm](https://img.shields.io/npm/v/opencode-go-quota-bar?style=flat-square)](https://www.npmjs.com/package/opencode-go-quota-bar)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
 [![GitHub release](https://img.shields.io/github/v/release/zhangyuantong/opencode-go-usage?style=flat-square)](https://github.com/zhangyuantong/opencode-go-usage/releases)
 
@@ -51,7 +52,9 @@ OpenCode 会自动发现并加载，不需要改 `opencode.jsonc`。
 
 ### npm
 
-> 准备中：包名暂定 `opencode-go-usage-bar`。发布后这里会改成一条命令。
+```bash
+opencode plugin add opencode-go-quota-bar
+```
 
 ## 首次登录
 
