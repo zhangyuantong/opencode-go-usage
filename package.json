@@ -33,6 +33,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "vite build"
+    "build": "vite build",
+    "prepare": "node -e \"console.log('ok')\""
   }
 }
