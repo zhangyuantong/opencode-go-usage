@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="380" viewBox="0 0 1200 380" role="img" aria-label="OpenCode Go Usage bottom bar preview">
+  <rect width="1200" height="380" fill="#0b0d12"/>
+  <text x="60" y="66" fill="#f4f6fb" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="30" font-weight="700">OpenCode Go Usage</text>
+  <text x="60" y="98" fill="#8b92a4" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="15">A local-only bottom bar for OpenCode Desktop · Rolling / Weekly / Monthly quota</text>
+
+  <rect x="60" y="126" width="1080" height="208" rx="14" fill="#12151c" stroke="#242936"/>
+  <text x="90" y="160" fill="#7f8798" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="13">OpenCode Desktop · bottom bar</text>
+
+  <rect x="90" y="178" width="1020" height="88" rx="10" fill="#1a1e27" stroke="#2a3040"/>
+  <text x="108" y="204" fill="#7f8798" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="12">Go 用量</text>
+  <rect x="170" y="190" width="1" height="30" fill="#3a4152"/>
+  <text x="186" y="204" fill="#c9cfdb" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="12">Rolling</text>
+  <rect x="246" y="196" width="48" height="5" rx="2.5" fill="#2f3542"/>
+  <rect x="246" y="196" width="6" height="5" rx="2.5" fill="#e8ebf2"/>
+  <text x="304" y="204" fill="#e8ebf2" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="12">7%</text>
+  <text x="340" y="204" fill="#6f7788" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="11">$0.95</text>
+  <text x="388" y="204" fill="#6f7788" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="11">4h</text>
+  <rect x="420" y="190" width="1" height="30" fill="#3a4152"/>
+  <text x="436" y="204" fill="#c9cfdb" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="12">Weekly</text>
+  <rect x="496" y="196" width="48" height="5" rx="2.5" fill="#2f3542"/>
+  <rect x="496" y="196" width="8" height="5" rx="2.5" fill="#e8ebf2"/>
+  <text x="554" y="204" fill="#e8ebf2" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="12">17%</text>
+  <text x="590" y="204" fill="#6f7788" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="11">$5.30</text>
+  <text x="638" y="204" fill="#6f7788" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="11">3d</text>
+  <rect x="670" y="190" width="1" height="30" fill="#3a4152"/>
+  <text x="686" y="204" fill="#c9cfdb" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="12">Monthly</text>
+  <rect x="754" y="196" width="48" height="5" rx="2.5" fill="#2f3542"/>
+  <rect x="754" y="196" width="9" height="5" rx="2.5" fill="#e8ebf2"/>
+  <text x="812" y="204" fill="#e8ebf2" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="12">19%</text>
+  <text x="848" y="204" fill="#6f7788" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="11">$11.72</text>
+  <text x="900" y="204" fill="#6f7788" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="11">24d</text>
+  <text x="1010" y="204" fill="#6f7788" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="11">10:31</text>
+
+  <text x="108" y="238" fill="#7f8798" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="12">今日</text>
+  <text x="144" y="238" fill="#c9cfdb" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="12">$1.54 · 128.2M · 299 次</text>
+  <rect x="306" y="224" width="1" height="24" fill="#3a4152"/>
+  <text x="322" y="238" fill="#7f8798" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="12">本月</text>
+  <text x="358" y="238" fill="#c9cfdb" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="12">$11.72 · 1.10B</text>
+  <rect x="474" y="224" width="1" height="24" fill="#3a4152"/>
+  <text x="490" y="238" fill="#7f8798" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="12">模型</text>
+  <text x="526" y="238" fill="#c9cfdb" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="12">deepseek-v4.1-flash</text>
+  <text x="664" y="238" fill="#6f7788" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="12">$1.54</text>
+
+  <text x="90" y="304" fill="#6f7788" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="12">Local token · no cloud · no project files</text>
+  <text x="1010" y="304" fill="#6f7788" font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="12">OpenCode Desktop 2.2+</text>
+</svg>
