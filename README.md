@@ -1,25 +1,34 @@
-# opencode-go-usage
+# OpenCode Go Usage
 
-OpenCode Desktop 的 OpenCode Go 用量底部横条（实验性桌面插件）。
+**A local-only bottom bar for OpenCode Desktop that shows your OpenCode Go quota.**
 
-- 横向显示 Rolling / Weekly / Monthly 额度、已用金额、重置倒计时
-- 今日 / 本月花费、token、请求数
-- 今日模型拆分
-- 每分钟自动刷新；token 到期前自动续
-- 首次使用在命令面板运行 **「Go 用量：登录 / 重新授权」**，浏览器授权即可；token 存在 OpenCode 插件存储里，不写明文文件
+![preview](assets/preview.svg)
 
-## 要求
+[![OpenCode 2.2+](https://img.shields.io/badge/OpenCode-2.2%2B-111827?style=flat-square)](https://opencode.ai)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
+[![GitHub release](https://img.shields.io/github/v/release/zhangyuantong/opencode-go-usage?style=flat-square)](https://github.com/zhangyuantong/opencode-go-usage/releases)
 
-- OpenCode Desktop **2.2.0+**（当前验证 2.2.5）
-- 一个 OpenCode Go 套餐账号
+> 非官方个人插件。只支持 **OpenCode Go 套餐**；普通 API key 用户不适用。  
+> 只在本机运行：token 存在 OpenCode 插件存储里，不经过任何第三方服务器。
+
+## 功能
+
+- **底部横条**：常驻 OpenCode Desktop 窗口底部，横向显示 Rolling / Weekly / Monthly 额度
+- **完整信息**：百分比、进度条、已用金额、重置倒计时
+- **今日 / 本月**：花费、token、请求数
+- **模型拆分**：今日 top 模型及各自花费
+- **自动刷新**：每分钟一次；token 到期前自动续
+- **纯本地**：登录用 device flow，token 由 OpenCode 插件存储管理；没有云端中转、没有项目文件
 
 ## 安装
+
+### GitHub
 
 ```bash
 opencode plugin add github:zhangyuantong/opencode-go-usage
 ```
 
-或者在 `~/.config/opencode/opencode.jsonc` 里加：
+或在 `~/.config/opencode/opencode.jsonc` 里加：
 
 ```jsonc
 {
@@ -30,11 +39,9 @@ opencode plugin add github:zhangyuantong/opencode-go-usage
 }
 ```
 
-保存后 OpenCode 会自动重载。
+### ZIP（GitHub 直连不通时）
 
-### GitHub 直连不通时
-
-如果公司网络访问不了 `github.com:443`，`opencode plugin add github:...` 会失败。可以直接在 GitHub 页面点 **Code → Download ZIP**，解压到：
+公司网络访问不了 `github.com:443` 时，`opencode plugin add github:...` 会失败。直接在 GitHub 页面点 **Code → Download ZIP**，解压到：
 
 ```
 ~/.config/opencode/plugins/opencode-go-usage
@@ -42,25 +49,57 @@ opencode plugin add github:zhangyuantong/opencode-go-usage
 
 OpenCode 会自动发现并加载，不需要改 `opencode.jsonc`。
 
+### npm
+
+> 准备中：包名暂定 `opencode-go-usage-bar`。发布后这里会改成一条命令。
+
 ## 首次登录
 
 1. 打开命令面板，搜 **“Go 用量：登录 / 重新授权”**；
-2. 浏览器会打开 Console 授权页，命令面板下方/右上角会弹出 6 位验证码；
-3. 在 Console 点 Authorize；
+2. 浏览器会打开 Console 授权页，界面会提示 6 位验证码；
+3. 在 Console 点 **Authorize**；
 4. 底部横条会在几秒内自动刷新出数据。
 
-登录后 token 存在 OpenCode 的插件存储里；退出登录用命令面板 **“Go 用量：退出登录”**。
+退出登录：命令面板搜 **“Go 用量：退出登录”**。  
+换账号、token 失效、刷新失败，也重新跑一次登录命令即可。
+
+## 隐私
+
+- 不经过任何第三方服务器；只请求 OpenCode Console 官方接口。
+- token 存在 OpenCode 插件存储里，不写入项目目录，也不会被提交到 git。
+- 插件不记录你的会话内容；只读额度、花费、token 数、模型名。
+- 依赖 OpenCode Console 的网页内部接口；接口字段变化时需要更新插件。
+
+## 兼容性
+
+- **OpenCode Desktop 2.2.0+**（当前验证 2.2.5）
+- 需要 **OpenCode Go** 套餐账号
+- 桌面 GUI 插件 API 仍是 experimental；OpenCode 升级后可能需要跟进
+
+## 常见问题
+
+**底部横条没出现？**  
+Settings → Extensions → Plugins 里确认 `go-usage` 是 active；如果是刚安装，重启一次 OpenCode。
+
+**显示“未登录”？**  
+命令面板运行 **“Go 用量：登录 / 重新授权”**。
+
+**`opencode plugin add github:...` 失败？**  
+先确认能访问 `github.com:443`；不行就用上面的 ZIP 方式。
+
+**数字不动 / 获取失败？**  
+先点横条右侧的「刷新」；还不行就重新登录。Console 接口偶发 500 时会保留上次数字并显示错误。
 
 ## 开发
 
-```powershell
+```bash
 git clone https://github.com/zhangyuantong/opencode-go-usage.git
 cd opencode-go-usage
 npm install --no-save @opencode/plugin@2.2.5 vite@^7 vite-plugin-solid@^2.11 solid-js@^1.9 @types/node@^22
 npm run build
 ```
 
-运行时不需要 `node_modules`：OpenCode 自己提供 `@opencode/plugin`，`dist/gui-experimental.cjs` 是预构建的。仓库里不提交依赖，避免 Git 安装时跑一遍依赖安装。
+运行时不需要 `node_modules`：OpenCode 自己提供 `@opencode/plugin`，`dist/gui-experimental.cjs` 是预构建的。
 
 本地加载：
 
@@ -70,23 +109,6 @@ npm run build
 ]
 ```
 
-`dist/gui-experimental.cjs` 是预构建的桌面 UI bundle，仓库里会提交；从 Git 安装时不需要再 build。
+## License
 
-## 结构
-
-```
-src/
-  index.ts   服务端：登录、token 刷新、调 Console 接口、注册 RPC
-  rpc.ts     RPC 契约（GUI 和 server 共用）
-  gui.tsx    桌面端 UI：底部横条
-  types.ts   共用类型
-dist/
-  gui-experimental.cjs   构建产物（OpenCode Desktop 加载）
-```
-
-## 已知限制
-
-- 桌面插件 API 仍是 experimental，OpenCode 升级可能改接口。
-- 依赖 OpenCode Console 的网页内部接口，接口字段变了需要改 `src/index.ts`。
-- 只在 OpenCode Desktop 运行时显示。
-- token 刷新使用一次性 refresh token；刷新失败时重新运行登录命令即可。
+MIT
