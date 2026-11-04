@@ -46,9 +46,11 @@ opencode plugin add github:zhangyuantong/opencode-go-usage
 ```powershell
 git clone https://github.com/zhangyuantong/opencode-go-usage.git
 cd opencode-go-usage
-npm install
+npm install --no-save @opencode/plugin@2.2.5 vite@^7 vite-plugin-solid@^2.11 solid-js@^1.9 @types/node@^22
 npm run build
 ```
+
+运行时不需要 `node_modules`：OpenCode 自己提供 `@opencode/plugin`，`dist/gui-experimental.cjs` 是预构建的。仓库里不提交依赖，避免 Git 安装时跑一遍依赖安装。
 
 本地加载：
 
