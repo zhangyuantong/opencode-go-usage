@@ -2,7 +2,7 @@
 
 **A local-only bottom bar for OpenCode Desktop that shows your OpenCode Go quota.**
 
-![preview](assets/preview.svg)
+![preview](https://raw.githubusercontent.com/zhangyuantong/opencode-go-usage/main/assets/preview.svg)
 
 [![OpenCode 2.2+](https://img.shields.io/badge/OpenCode-2.2%2B-111827?style=flat-square)](https://opencode.ai)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
