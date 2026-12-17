@@ -283,6 +283,7 @@ async function fetchSnapshot(store: TokenStore): Promise<UsageSnapshot> {
     ].reduce((sum, key) => sum + (Number(summary?.[key]) || 0), 0)
 
     let monthTokens = -1
+    let monthCost = month?.usedUsd ?? 0
     try {
       const userId = status?.subscriberUserId
       if (userId && status?.access?.startsAt) {
@@ -294,12 +295,15 @@ async function fetchSnapshot(store: TokenStore): Promise<UsageSnapshot> {
         )
         const list = Array.isArray(days) ? days : days?.items ?? []
         monthTokens = 0
+        let periodCostMicroCents = 0
         for (const day of list) {
           const date = new Date(`${day.date}T00:00:00`)
           if (!Number.isNaN(date.getTime()) && date >= periodStart) {
             monthTokens += Number(day.totalTokens) || 0
+            periodCostMicroCents += Number(day.totalCostMicroCents) || 0
           }
         }
+        monthCost = periodCostMicroCents / 1e8
       }
     } catch {
       monthTokens = -1
@@ -310,7 +314,7 @@ async function fetchSnapshot(store: TokenStore): Promise<UsageSnapshot> {
       todayCost: (Number(summary?.totalCostMicroCents) || 0) / 1e8,
       todayTokens,
       todayRequests: Number(summary?.totalRequests) || 0,
-      monthCost: month?.usedUsd ?? 0,
+      monthCost,
       monthTokens,
       models: (models?.items ?? []).slice(0, 5).map((item: any) => ({
         model: String(item.model ?? ""),

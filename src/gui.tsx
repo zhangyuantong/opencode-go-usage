@@ -123,7 +123,6 @@ function UsageBar(props: {
                     />
                   </span>
                   <span style={num}>{meter.pct}%</span>
-                  <span style={{ opacity: 0.45 }}>{fmtUsd(meter.usedUsd)}</span>
                   <span style={{ opacity: 0.45 }}>{fmtReset(meter.resetAt)}</span>
                 </span>
               </>

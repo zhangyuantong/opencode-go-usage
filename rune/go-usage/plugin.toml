@@ -1,0 +1,13 @@
+id = "go-usage"
+name = "Go Usage"
+version = "0.2.0"
+contract = "1.0"
+description = "OpenCode Go quota bar at the bottom of OpenCode Desktop"
+entry = "init.js"
+license = "MIT"
+authors = ["Victor Zhang"]
+homepage = "https://github.com/zhangyuantong/opencode-go-usage"
+capabilities = ["network"]
+
+[[stores]]
+name = "token"
